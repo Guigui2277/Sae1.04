@@ -1,0 +1,44 @@
+
+CONSTRAINT Client_fk_Contrat
+	Client{no_contrat} <= Contrat{no_contrat};
+
+
+CONSTRAINT posseder_fk_Client
+	posseder{id_client} <= Client{id_client};
+
+CONSTRAINT posseder_fk_Compteur
+	posseder{pdl_prm} <= Compteur{pdl_prm};
+
+
+CONSTRAINT Compteur_fk_Contrat
+	Compteur{no_contrat} <= Contrat{no_contrat};
+
+
+CONSTRAINT releve_fk_Compteur
+	releve{pdl_prm} <= Compteur{pdl_prm};
+
+CONSTRAINT releve_fk_Creneau_quotidien
+	releve{heure} <= Compteur{heure};
+
+CONSTRAINT releve_fk_Date
+	releve{date} <= Date{date};
+
+CONSTRAINT souscrire_fk_date
+	souscrire{date} <= Date{date};
+CONSTRAINT souscrire_fk_Contrat
+	souscrire{no_contrat} <= Contrat{no_contrat};
+CONSTRAINT souscrire_fk_date
+	souscrire{id_formule} <= Formule_tarifaire{id_formule};
+
+-----------------c a partir 2 la-------------------
+CONSTRAINT Tarif_abonnement_fk_Formule_tarifaire
+	Tarif_abonnement{id_formule} <= Formule_tarifaire{id_formule};
+CONSTRAINT Tarif_abonnement_fk_Puissance
+	Tarif_abonnement{val_puissance} <= Puissance{val_puissance};
+
+CONSTRAINT Tarif_kWh_fk_Formule_tarifaire
+	Tarif_kWh{id_formule} <= Formule_tarifaire{id_formule};
+CONSTRAINT Tarif_kWh_fk_Puissance
+	Tarif_kWh{val_puissance} <= Puissance{val_puissance};
+CONSTRAINT Tarif_kWh_fk_Periode_conso
+	Tarif_kWh{id_periode_conso} <= Periode_conso{id_periode_conso};

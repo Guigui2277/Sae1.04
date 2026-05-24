@@ -1,0 +1,31 @@
+DROP VAR Client;
+DROP VAR Compteur;
+DROP VAR Contat;
+DROP VAR Date;
+DROP VAR Creneau_quotidien;
+DROP VAR Fournisseur;
+DROP VAR Puissance;
+DROP VAR Creneau;
+DROP VAR Formule_tarifaire;
+DROP VAR Periode_conso;
+
+
+DROP CONSTRAINT comprend_fk_Creneau;
+DROP CONSTRAINT comprend_fk_Formule_tarifaire;
+DROP CONSTRAINT inclure_fk_Periode_conso;
+DROP CONSTRAINT inclure_fk_Formule_tarifaire;
+DROP CONSTRAINT Periode_conso_fk_Creneau;
+DROP CONSTRAINT Tarif_abonnement_fk_Formule_tarifaire;
+DROP CONSTRAINT Tarif_abonnement_fk_Puissance;
+DROP CONSTRAINT Tarif_kWh_fk_Formule_tarifaire;
+DROP CONSTRAINT Tarif_kWh_fk_Puissance;
+DROP CONSTRAINT Tarif_kWh_fk_Periode_conso;
+
+
+DROP VAR posseder
+DROP VAR releve;
+DROP VAR souscrire;
+DROP VAR tarif_abonnement;
+DROP VAR tarif_kWh;
+DROP VAR inclure;
+DROP VAR comprend;

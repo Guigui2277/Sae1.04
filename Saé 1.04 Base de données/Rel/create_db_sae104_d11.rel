@@ -1,0 +1,195 @@
+TYPE CHAR5 POSSREP{
+	C CHAR
+	CONSTRAINT LENGTH(C) =5
+};
+
+TYPE CHAR14 POSSREP{
+	C CHAR
+	CONSTRAINT LENGTH(C) =14
+};
+
+
+VAR Client REAL RELATION{
+	id_client INT,
+	nom_cli CHAR,
+	prenom_cli CHAR,
+	prenom_cli1 CHAR, 
+	prenom_cli2 CHAR,
+	prenom_cli3 CHAR,
+	code_postal_cli CHAR5,
+	ville_cli CHAR,
+	telephone_cli CHAR,
+	mail_cli CHAR,
+
+	no_contrat CHAR
+}KEY{id_client};
+
+VAR posseder REAL RELATION{
+	id_client INT,
+	pdl_prm CHAR14
+}KEY{id_client, pdl_prm};
+
+VAR Compteur REAL RELATION{
+	pdl_prm CHAR14,
+	adresse1 CHAR,
+	adresse2 CHAR,
+	adresse3 CHAR,
+	code_postal CHAR5,
+	ville CHAR,
+	date_hiver_ete INT,
+	date_ete_hiver INT,
+
+	no_contrat CHAR
+}KEY{pdl_prm};
+	
+
+VAR Contrat REAL RELATION{
+	no_contrat CHAR,
+	date_debut_contrat INT
+}KEY{no_contrat};
+
+VAR souscrire REAL RELATION{
+	no_contrat CHAR,
+	date INT,
+	id_formule INT
+}KEY{no_contrat,date, id_formule};
+
+VAR Date REAL RELATION{
+	date INT
+}KEY{date};
+
+VAR Creneau_quotidien REAL RELATION{
+	heure INT
+}KEY{heure};
+
+VAR Releve REAL RELATION{
+	pdl_prm CHAR14,
+	heure INT,
+	date INT,
+	conso_kwh RATIONAL
+}KEY{pdl_prm, heure, date};
+
+VAR Formule_tarifaire REAL RELATION{
+	id_formule INT,
+	lib_formule CHAR,
+	descriptif_formule CHAR,
+	date_commercialisation INT
+}KEY{id_formule};
+
+VAR Fournisseur REAL RELATION{
+	id_fournisseur CHAR5,
+	libelle_fournisseur CHAR,
+	telephone_fournisseur CHAR,
+	mail_fournisseur CHAR
+}KEY{id_fournisseur};
+
+VAR proposer REAL RELATION{
+	id_fournisseur CHAR5,
+	id_formule INT
+}KEY{id_fournisseur, id_formule};
+
+VAR Creneau REAL RELATION{
+	no_creneau_hebdo INT,
+	jour_hebdo CHAR,
+	heure_debut INT,
+	heure_fin INT
+}KEY{no_creneau_hebdo};
+
+VAR Periode_conso REAL RELATION{
+	id_periode_conso CHAR,
+	lib_periode_conso CHAR,
+
+	no_creneau_hebdo INT
+}KEY{id_periode_conso};
+
+VAR Puissance REAL RELATION{
+	val_puissance INT
+}KEY{val_puissance};
+
+VAR comprend REAL RELATION{
+	id_formule INT,
+	no_creneau_hebdo INT
+}KEY{id_formule, no_creneau_hebdo};
+
+VAR inclure REAL RELATION{
+	id_formule INT,
+	id_periode_conso CHAR
+}KEY{id_formule, id_periode_conso};
+
+VAR Tarif_kWh REAL RELATION{
+	val_puissance INT,
+	id_formule INT,
+	id_periode_conso CHAR,
+	prix_kWh_ht RATIONAL,
+	prix_kWh_ttc RATIONAL
+}KEY{val_puissance, id_formule, id_periode_conso};
+
+VAR Tarif_abonnement REAL RELATION{
+	val_puissance INT,
+	id_formule INT
+}KEY{id_formule, val_puissance};
+
+
+CONSTRAINT Client_fk_Contrat
+	Client{no_contrat} <= Contrat{no_contrat};
+
+
+CONSTRAINT posseder_fk_Client
+	posseder{id_client} <= Client{id_client};
+CONSTRAINT posseder_fk_Compteur
+	posseder{pdl_prm} <= Compteur{pdl_prm};
+
+
+CONSTRAINT Compteur_fk_Contrat
+	Compteur{no_contrat} <= Contrat{no_contrat};
+
+
+
+
+CONSTRAINT Releve_fk_Compteur
+	Releve{pdl_prm} <= Compteur{pdl_prm};
+CONSTRAINT Releve_fk_Creneau_quotidien
+	Releve{heure} <= Creneau_quotidien{heure};
+CONSTRAINT Releve_fk_Date
+	Releve{date} <= Date{date};
+
+
+CONSTRAINT souscrire_fk_Date
+	souscrire{date} <= Date{date};
+CONSTRAINT souscrire_fk_Contrat
+	souscrire{no_contrat} <= Contrat{no_contrat};
+CONSTRAINT souscrire_fk_Formule_tarifaire
+	souscrire{id_formule} <= Formule_tarifaire{id_formule};
+
+
+CONSTRAINT proposer_fk_Formule_tarifaire
+	proposer{id_formule} <= Formule_tarifaire{id_formule};
+CONSTRAINT proposer_fk_Fournisseur
+	proposer{id_fournisseur} = Fournisseur{id_fournisseur};
+
+
+CONSTRAINT comprend_fk_Creneau
+	comprend{no_creneau_hebdo} <= Creneau{no_creneau_hebdo};
+CONSTRAINT comprend_fk_Formule_tarifaire
+	comprend{id_formule} <= Formule_tarifaire{id_formule};
+
+CONSTRAINT inclure_fk_Periode_conso
+	inclure{id_periode_conso} <= Periode_conso{id_periode_conso};
+CONSTRAINT inclure_fk_Formule_tarifaire
+	inclure{id_formule} <= Formule_tarifaire{id_formule};
+
+CONSTRAINT Periode_conso_fk_Creneau
+	Periode_conso{no_creneau_hebdo} <= Creneau{no_creneau_hebdo};
+
+CONSTRAINT Tarif_abonnement_fk_Formule_tarifaire
+	Tarif_abonnement{id_formule} <= Formule_tarifaire{id_formule};
+CONSTRAINT Tarif_abonnement_fk_Puissance
+	Tarif_abonnement{val_puissance} <= Puissance{val_puissance};
+
+CONSTRAINT Tarif_kWh_fk_Formule_tarifaire
+	Tarif_kWh{id_formule} <= Formule_tarifaire{id_formule};
+CONSTRAINT Tarif_kWh_fk_Puissance
+	Tarif_kWh{val_puissance} <= Puissance{val_puissance};
+CONSTRAINT Tarif_kWh_fk_Periode_conso
+	Tarif_kWh{id_periode_conso} <= Periode_conso{id_periode_conso};
+
